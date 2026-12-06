@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9271E8">
+  <meta name="description" content="Next Gen Leader: a supportive wellbeing space for international students.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Next Gen Leader</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" data-view="home"><span class="brand-mark">✦</span> Next Gen Leader</a>
+      <div class="top-actions"><select id="languageSelect" aria-label="Select language"></select><button id="themeToggle" class="icon-btn" aria-label="Toggle colour theme">◐</button></div>
+    </header>
+
+    <section id="home" class="view active">
+      <div class="page-heading"><p class="eyebrow" data-i18n="wellbeingSpace">YOUR WELLBEING SPACE</p><h1 data-i18n="hello">Hello, you.</h1><p data-i18n="tagline">Small support for life far from home.</p></div>
+      <article class="hero-card">
+        <div><p class="eyebrow" data-i18n="checkin">DAILY CHECK-IN</p><h2 data-i18n="how">How are you feeling today?</h2><p data-i18n="privateMoment">A private moment to notice what you need.</p></div>
+        <button class="primary-btn" data-go="chat"><span data-i18n="start">Start a conversation</span> <span>→</span></button>
+      </article>
+      <section><div class="section-title"><h2 data-i18n="yourWellbeing">Your wellbeing</h2><span data-i18n="today">Today</span></div>
+        <div class="feature-grid">
+          <button class="feature-card blue" data-go="summary"><span class="feature-icon">◌</span><strong data-i18n="summary">Wellbeing summary</strong><small data-i18n="reflect">Reflect on your check-in</small></button>
+          <button class="feature-card purple" data-go="entertainment"><span class="feature-icon">☼</span><strong data-i18n="relax">Relax &amp; play</strong><small data-i18n="gentleReset">Take a gentle reset</small></button>
+        </div>
+      </section>
+      <section><div class="section-title"><h2 data-i18n="support">Explore support</h2></div>
+        <div class="shortcut-list">
+          <button data-go="professionals"><span class="shortcut-icon mint">☻</span><span><strong data-i18n="find">Find a professional</strong><small data-i18n="demoProfiles">Explore fictional demo profiles</small></span><b>›</b></button>
+          <button data-go="emergency"><span class="shortcut-icon coral">!</span><span><strong data-i18n="emergencySupport">Emergency support</strong><small data-i18n="officialHelp">Find official local emergency help</small></span><b>›</b></button>
+        </div>
+      </section>
+    </section>
+
+    <section id="chat" class="view">
+      <div class="page-heading"><p class="eyebrow" data-i18n="agentLabel">AI WELLBEING AGENT</p><h1 data-i18n="agentTitle">Talk with your guide</h1><p data-i18n="agentSub">One supportive question at a time. This is not medical care.</p></div>
+      <button class="emergency-strip" data-go="emergency" data-i18n="urgentHelp">Need urgent human support? Open emergency help</button>
+      <section class="chat-card"><div id="voiceStatus" class="visually-hidden" aria-live="polite"></div><div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-input"><div class="input-shell"><input id="messageInput" placeholder="Message Next Gen Leader..." aria-label="Your message"><button id="micButton" type="button" class="mic-btn" aria-label="Start voice dictation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 14Z"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7"/></svg></button><button id="voiceChatButton" type="button" class="voice-chat-btn" aria-label="Open voice conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v-2M9 16V8M13 20V4M17 16V8M21 12v-2"/></svg></button><button id="sendButton" type="submit" class="send-btn" aria-label="Send message" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
+        <div id="dictationBar" class="dictation-bar" hidden><button id="cancelDictationButton" type="button">Cancel</button><div class="dictation-wave" aria-label="Recording"><i></i><i></i><i></i><i></i><i></i></div><button id="stopDictationButton" type="button">Stop</button><button id="confirmDictationButton" type="button" aria-label="Finish recording">✓</button></div>
+      </section>
+    </section>
+
+    <section id="summary" class="view">
+      <div class="page-heading"><p class="eyebrow" data-i18n="yourWellbeing">YOUR WELLBEING</p><h1 data-i18n="summaryTitle">Wellbeing summary</h1><p data-i18n="summarySub">A supportive reflection, never a diagnosis.</p></div>
+      <div id="summaryEmpty" class="summary-empty" hidden><span>✦</span><h2 data-i18n="journey">Your wellbeing journey starts here!</h2><p data-i18n="journeyDescription">Share how you feel in a check-in or complete a breathing session to see your personal reflections here.</p><button class="primary-btn" data-start-checkin data-i18n="startCheck">Start mood check-in</button></div>
+      <div id="summaryContent" hidden>
+          <div class="mood-overview"><article><small data-i18n="currentMood">CURRENT MOOD</small><strong id="currentMood">—</strong><span id="currentMoodDetail" data-i18n="noCheckin">No check-in yet</span></article><article><small data-i18n="breathingLabel">BREATHING</small><strong id="breathingCount">0</strong><span data-i18n="completedSessions">completed sessions</span></article><article><small data-i18n="checkins">CHECK-INS</small><strong id="checkinCount">0</strong><span data-i18n="savedReflections">saved reflections</span></article></div>
+        <article class="summary-status"><h2 id="summaryLevel">General wellbeing support</h2><p id="summaryNarrative"></p></article>
+        <article class="wellbeing-chart"><div class="section-title"><h2 data-i18n="moodHistory">Recent mood history</h2><span data-i18n="latestCheckins">Latest check-ins</span></div><div id="moodChart" class="mood-chart" aria-label="Recent mood history"></div></article>
+        <article class="insight-card"><span class="insight-icon">✦</span><div><h2 data-i18n="conversationInsight">Recent conversation insight</h2><p id="conversationInsight"></p></div></article>
+        <article class="suggestion-card"><h2 data-i18n="nextStep">Personalized next step</h2><p id="nextStep"></p></article>
+        <button class="primary-btn full" data-start-checkin data-i18n="again">Check in again</button>
+      </div>
+    </section>
+
+    <section id="entertainment" class="view">
+      <div class="page-heading"><p class="eyebrow" data-i18n="gentleResetLabel">A GENTLE RESET</p><h1 data-i18n="breathing">Guided breathing</h1><p data-i18n="breathingSub">Take two quiet minutes just for yourself.</p></div>
+      <article class="breathing-card">
+        <div id="breathingCircle" class="breathing-circle" aria-live="polite"><span id="breathPhase">Ready</span></div>
+        <div class="breathing-readout"><strong id="breathInstruction" data-i18n="settle">Settle into a comfortable position.</strong><span id="breathTimer">02:00 remaining</span></div>
+        <div class="breathing-steps"><span data-i18n="breatheIn">1. Breathe in</span><span data-i18n="hold">2. Hold</span><span data-i18n="breatheOut">3. Breathe out</span></div>
+        <div class="breath-controls"><button id="breatheButton" class="primary-btn" data-i18n="start">Start</button><button id="pauseButton" class="soft-btn" disabled data-i18n="pauseButton">Pause</button><button id="restartButton" class="soft-btn" data-i18n="restart">Restart</button></div>
+        <button id="stopBreathingButton" class="text-btn" data-i18n="stopExercise">Stop exercise</button>
+      </article>
+    </section>
+
+    <section id="professionals" class="view">
+      <div class="page-heading"><p class="eyebrow" data-i18n="findSupport">FIND SUPPORT</p><h1 data-i18n="professionalsTitle">Available professionals</h1><p data-i18n="demo">Prototype demonstration only. These are fictional profiles, not verified clinicians or real contact listings.</p></div>
+      <div id="professionalList" class="professional-list"></div>
+    </section>
+
+    <section id="emergency" class="view">
+      <div class="page-heading"><p class="eyebrow danger" data-i18n="emergencyAssistance">EMERGENCY ASSISTANCE</p><h1 data-i18n="emergencyTitle">Get support now</h1><p data-i18n="emergencyIntro">If you may hurt yourself or are in immediate danger, contact local emergency services immediately.</p></div>
+      <label class="select-label" for="countrySelect">Your current country</label><select id="countrySelect"></select>
+      <article class="emergency-card"><p data-i18n="callNow">CALL NOW</p><h2 id="emergencyNumber"></h2><span id="emergencyDescription"></span><a id="callLink" class="call-btn" href="#" data-i18n="call">Call emergency services</a></article>
+      <article class="info-card"><h2 data-i18n="hospitalEmergency">Hospital emergency department</h2><p id="hospitalInfo"></p><hr><h3 data-i18n="languageSupport">Language support</h3><p data-i18n="interpreterHelp">Ask the call handler for English or interpreter support where available.</p><a id="officialLink" target="_blank" rel="noopener" data-i18n="officialResource">Open official emergency resource ↗</a></article>
+      <button class="soft-btn full" id="trustedButton" data-i18n="trustedPerson">Contact a trusted person</button>
+    </section>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button data-go="home" class="active"><span>⌂</span>Home</button><button data-go="chat"><span>✦</span>AI Agent</button><button data-go="summary"><span>◌</span>Wellbeing</button><button data-go="professionals"><span>☻</span>Professionals</button><button data-go="emergency"><span>!</span>Emergency</button>
+    </nav>
+  </main>
+  <dialog id="contactDialog" class="contact-dialog">
+    <button id="closeContactDialog" class="dialog-close" aria-label="Close contact details">×</button>
+    <p class="eyebrow">FICTIONAL DEMO CONTACT</p><h2 id="dialogName"></h2><p id="dialogRole"></p>
+    <div class="contact-details"><span>☎</span><div><small>Demo phone</small><strong id="dialogPhone"></strong></div></div>
+    <div class="contact-details"><span>✉</span><div><small>Demo email</small><strong id="dialogEmail"></strong></div></div>
+    <div class="dialog-actions"><a id="dialogCall" class="soft-btn" href="#">Call (demo)</a><a id="dialogEmailLink" class="soft-btn" href="#">Email (demo)</a></div>
+    <button id="dialogBook" class="primary-btn full">Book consultation (demo)</button>
+  </dialog>
+  <dialog id="moodDialog" class="mood-dialog">
+    <button id="closeMoodDialog" class="dialog-close" aria-label="Close mood check-in">×</button>
+    <p class="eyebrow">MOOD CHECK-IN</p><div class="checkin-progress"><i id="checkinProgress"></i></div><span id="checkinStep" class="checkin-step">Step 1 of 3</span>
+    <h2 id="checkinQuestion">How are you feeling today?</h2><p id="checkinHint">Choose a mood that feels closest, or write your own words.</p>
+    <div id="moodOptions" class="mood-options"></div>
+    <textarea id="checkinText" placeholder="Write in your own words (optional)" aria-label="Your check-in response"></textarea>
+    <div class="checkin-actions"><button id="skipCheckinQuestion" class="soft-btn">Skip</button><button id="nextCheckinQuestion" class="primary-btn">Continue</button></div>
+  </dialog>
+  <dialog id="voiceDialog" class="voice-dialog" aria-label="Voice conversation active"><div id="voiceOrb" class="voice-orb" aria-hidden="true"><div class="voice-orb-core"></div><div class="voice-orb-ring ring-one"></div><div class="voice-orb-ring ring-two"></div></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="./i18n.js?v=20261122"></script>
+  <script src="./app.js?v=20261206-smooth-chat"></script>
+</body>
+</html>
